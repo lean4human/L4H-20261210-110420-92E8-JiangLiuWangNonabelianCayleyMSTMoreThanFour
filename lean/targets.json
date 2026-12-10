@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110420-92E8-JiangLiuWangNonabelianCayleyMSTMoreThanFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite nonabelian group, and let $C\\subseteq G$ be a connection set with $C\\cap C^{-1}=\\varnothing$, where $C^{-1}=\\{h^{-1}:h\\in C\\}$. The oriented Cayley graph $\\Gamma=\\operatorname{Cay}(G,C)$ has vertex set $G$ and an arc $x\\to xh$ for every $x\\in G$ and $h\\in C$. Define its real skew-adjacency matrix $A$ by\n$$\nA_{x,y}=\\begin{cases}\n1,&x^{-1}y\\in C,\\\\\n-1,&y^{-1}x\\in C,\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n$$\nEquivalently, $A_{x,y}=\\sum_{h\\in C}(\\mathbf{1}_{xh=y}-\\mathbf{1}_{xh^{-1}=y})$. The continuous-time evolution is $U(t)=\\exp(tA)$. Write $e_u$ for the coordinate unit column at $u$.\n\nDoes there exist such a group $G$, connection set $C$, and subset $W\\subseteq G$ with $|W|>4$ such that for every ordered pair of distinct vertices $u,v\\in W$, there exists a real time $t>0$ satisfying\n$$\nU(t)e_u=\\pm e_v?\n$$\nThis is multiple state transfer (MST) on a transfer set of size greater than four.",
+          "title": "Jiang–Liu–Wang §7(ii): Multiple state transfer on more than four vertices of an oriented nonabelian Cayley graph",
+          "value": "Determines whether the abelian bound of four can be exceeded in the general nonabelian setting for unweighted oriented Cayley graphs. A six-vertex transfer set suffices for an affirmative answer."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限非阿贝尔群，$C\\subseteq G$ 为满足 $C\\cap C^{-1}=\\varnothing$ 的连接集，其中 $C^{-1}=\\{h^{-1}:h\\in C\\}$。有向 Cayley 图 $\\Gamma=\\operatorname{Cay}(G,C)$ 以 $G$ 为顶点集，对每个 $x\\in G$ 和 $h\\in C$ 有一条弧 $x\\to xh$。定义其实斜对称邻接矩阵 $A$ 为\n$$\nA_{x,y}=\\begin{cases}\n1,&x^{-1}y\\in C,\\\\\n-1,&y^{-1}x\\in C,\\\\\n0,&\\text{其他情形}.\n\\end{cases}\n$$\n等价地，$A_{x,y}=\\sum_{h\\in C}(\\mathbf{1}_{xh=y}-\\mathbf{1}_{xh^{-1}=y})$。连续时间演化为 $U(t)=\\exp(tA)$。记 $e_u$ 为顶点 $u$ 对应的坐标单位列向量。\n\n是否存在这样的群 $G$、连接集 $C$ 和子集 $W\\subseteq G$，满足 $|W|>4$，使得对 $W$ 中任意互不相同的有序顶点对 $u,v$，均存在实数时间 $t>0$，满足\n$$\nU(t)e_u=\\pm e_v?\n$$\n这就是在大小超过四的转移集上实现多重态转移（MST）。",
+          "title": "Jiang–Liu–Wang 第 7(ii) 节：非阿贝尔有向 Cayley 图上超过四个顶点的多重态转移",
+          "value": "判定无权有向 Cayley 图在一般非阿贝尔群情形下能否突破阿贝尔情形的四顶点上界。构造大小为六的转移集即可给出肯定答案。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ming Jiang",
+          "Xiaogang Liu",
+          "Jing Wang"
+        ],
+        "locator": "§7(ii), “Transfer subsets of larger size,” paragraph S7.I1.ix2.p1.1. PST and MST are defined in §1, (1.2)–(1.3), and the skew-adjacency convention is given in §2, (2.1)–(2.2).",
+        "path": "README.md",
+        "prior_credit": "Jiang, Liu and Wang give the abelian PST criteria and pose this existence question in §7(ii). Chan, Pantangi, Razafimahatratra and Sin establish the abelian transfer-set bound (with a bound for normal oriented Cayley graphs on finite solvable groups). TrureTuring contributors prove the full existence assertion in Witness.result, deduced from the explicit connected, inverse-disjoint unweighted witness in Witness.six_vertex_transfer. The latter has 13,824 vertices and 59 connections and realizes all 30 ordered transfers in an orbit of size six with phase +1.",
+        "revision": "85102553bef59f7a3e003a046e5c7906d99efe55",
+        "sha256": "fdd69de1750853066c2906293987451aac9e1225c4a093e9842c579a75587afe"
+      },
+      "state": "preparing",
+      "target_digest": "33d49862d1b5900c37884a90b07b4e65f0302c71724eee2e2d55ef1a3514c52b"
+    }
+  }
 }
