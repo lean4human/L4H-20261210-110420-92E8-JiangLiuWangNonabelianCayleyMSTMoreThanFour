@@ -24,6 +24,30 @@
           "value": "判定无权有向 Cayley 图在一般非阿贝尔群情形下能否突破阿贝尔情形的四顶点上界。构造大小为六的转移集即可给出肯定答案。"
         }
       },
+      "review": {
+        "boundary_cases": "Inverse disjointness excludes loops and opposite arcs. Empty connections cannot transfer distinct basis columns. Cardinality four fails and diagonal pairs are outside the scope. The article defines U at real time and asks for every distinct pair. A nonzero transfer at t intertwines every left translation, so U(t) is the same sign times a right permutation of the finite vertex group. If that right multiplier has order m, U(2mt) is the identity. For a negative t the positive time (2m−1)(−t) gives the same U(t). Applying invertibility gives the reverse transfer as well.",
+        "correspondence": {
+          "conclusion": "Assert exactly the existence of such a graph and transfer set with positive real time and either real unit phase for every distinct ordered pair.",
+          "correspondence": "The entry tests x times h equals y and x times inverse h equals y are respectively the forward and reversed arc tests. Matrix action on Pi.single u 1 gives the column-state convention.",
+          "definitions": "Right connections, inverse disjointness, signed real row-source adjacency, matrix exponential and basis columns implement the article’s unweighted oriented walk.",
+          "hypotheses": "Choose a finite nonabelian group, a connection subset disjoint from its inverse and a vertex subset of size strictly greater than four. The PST demand entails nonempty connections.",
+          "reviewer": "site-review-pVfaA4FlqqtWmJo9KOkk22LfCvcFKe_X2wyBXo7zQRQ",
+          "scope": "This audit covers §7(ii) only. Section 7(i) on fibre and spectral methods and §7(iii) on weighted oriented graphs remain separate questions. The source question was open in v1.",
+          "source_statement": "The source is arXiv:2612.14991v1 §7(ii) (S7.I1.ix2.p1.1), with the PST and MST definitions in §1 and Cayley matrix convention in §2."
+        },
+        "dependencies": "The proposition uses Mathlib and its two local Cayley matrix definitions. The independent citation proof adds the fixed TrureTuring module after source admission.",
+        "domains": "V is the finite type of vertices and carries the group operations. C and W are finite subsets of V, and times, matrices and state entries are real.",
+        "evidence": {
+          "audit_sha256": "d97702088f0c7656833570e225175a4a2460b30888833e423d24e87d3e5e8ca0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "98554869c50985a181e95572a320dd6c7f1216dbb5e96420b8504418a957a5ed"
+        },
+        "nonvacuity": "The strict cardinality requirement enforces at least five vertices, hence nonempty off-diagonal pair quantification. The separately credited fixed witness supplies six vertices and all thirty ordered transfers.",
+        "preparer": "site-publication-85102553bef59f7a3e003a046e5c7906d99efe55",
+        "reviewer": "site-review-pVfaA4FlqqtWmJo9KOkk22LfCvcFKe_X2wyBXo7zQRQ",
+        "source_sha256": "fdd69de1750853066c2906293987451aac9e1225c4a093e9842c579a75587afe",
+        "target_digest": "33d49862d1b5900c37884a90b07b4e65f0302c71724eee2e2d55ef1a3514c52b"
+      },
       "source": {
         "authors": [
           "Ming Jiang",
@@ -36,7 +60,7 @@
         "revision": "85102553bef59f7a3e003a046e5c7906d99efe55",
         "sha256": "fdd69de1750853066c2906293987451aac9e1225c4a093e9842c579a75587afe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33d49862d1b5900c37884a90b07b4e65f0302c71724eee2e2d55ef1a3514c52b"
     }
   }

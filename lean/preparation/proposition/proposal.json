@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The group is nonabelian, meaning $ab\\ne ba$ for some $a,b\\in G$.",
+      "id": "finite-nonabelian-group",
+      "lean_fragment": "∃ (V : Type) (_ : Group V) (_ : Fintype V) (_ : DecidableEq V),\n    ∃ (C W : Finset V),\n      (∃ a b : V, a * b ≠ b * a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C\\subseteq G$ be a connection set with $C\\cap C^{-1}=\\varnothing$, where $C^{-1}=\\{h^{-1}:h\\in C\\}$",
+      "id": "inverse-disjoint-connections",
+      "lean_fragment": "(∀ h ∈ C, h⁻¹ ∉ C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The oriented Cayley graph $\\Gamma=\\operatorname{Cay}(G,C)$ has vertex set $G$ and an arc $x\\to xh$ for every $x\\in G$ and $h\\in C$.",
+      "id": "right-connection-arcs",
+      "lean_fragment": "def jlwRowShift {V : Type} [Group V] [DecidableEq V] (h : V) : Matrix V V ℝ :=\n  fun x y => if x * h = y then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define its real skew-adjacency matrix $A$ by\n$$\nA_{x,y}=\\begin{cases}\n1,&x^{-1}y\\in C,\\\\\n-1,&y^{-1}x\\in C,\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n$$\nEquivalently, $A_{x,y}=\\sum_{h\\in C}(\\mathbf{1}_{xh=y}-\\mathbf{1}_{xh^{-1}=y})$.",
+      "id": "signed-skew-adjacency",
+      "lean_fragment": "noncomputable def jlwSkewAdj {V : Type} [Group V] [Fintype V] [DecidableEq V]\n    (C : Finset V) : Matrix V V ℝ :=\n  ∑ h ∈ C, (jlwRowShift h - jlwRowShift h⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subset $W\\subseteq G$ with $|W|>4$",
+      "id": "transfer-set-size",
+      "lean_fragment": "4 < W.card ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every ordered pair of distinct vertices $u,v\\in W$, there exists a real time $t>0$",
+      "id": "ordered-pairs-and-positive-time",
+      "lean_fragment": "∀ u ∈ W, ∀ v ∈ W, u ≠ v →\n        ∃ t : ℝ, 0 < t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The continuous-time evolution is $U(t)=\\exp(tA)$. Write $e_u$ for the coordinate unit column at $u$.",
+      "id": "real-column-evolution",
+      "lean_fragment": "exp (t • jlwSkewAdj C) *ᵥ Pi.single u 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nU(t)e_u=\\pm e_v?\n$$",
+      "id": "perfect-transfer-sign",
+      "lean_fragment": "(exp (t • jlwSkewAdj C) *ᵥ Pi.single u 1 = Pi.single v 1 ∨\n           exp (t • jlwSkewAdj C) *ᵥ Pi.single u 1 = -Pi.single v 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85102553bef59f7a3e003a046e5c7906d99efe55",
+  "reading": {
+    "en": {
+      "contribution": "The target states the unrestricted existence problem with an inverse-disjoint right connection set and real column-state transfer up to sign at a positive time for each ordered distinct pair.",
+      "credit": "Ming Jiang, Xiaogang Liu and Jing Wang pose §7(ii) of arXiv:2612.14991v1. Chan, Pantangi, Razafimahatratra and Sin supply the cited abelian bound. TrureTuring contributors supply the separately pinned affirmative result and explicit six-vertex witness.",
+      "motivation": "The authors ask whether the four-vertex bound for abelian oriented Cayley graphs persists for finite nonabelian groups under the same unweighted multiple-state-transfer model.",
+      "statement": "Let $G$ be a finite nonabelian group, and let $C\\subseteq G$ be a connection set with $C\\cap C^{-1}=\\varnothing$, where $C^{-1}=\\{h^{-1}:h\\in C\\}$. The oriented Cayley graph $\\Gamma=\\operatorname{Cay}(G,C)$ has vertex set $G$ and an arc $x\\to xh$ for every $x\\in G$ and $h\\in C$. Define its real skew-adjacency matrix $A$ by\n$$\nA_{x,y}=\\begin{cases}\n1,&x^{-1}y\\in C,\\\\\n-1,&y^{-1}x\\in C,\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n$$\nEquivalently, $A_{x,y}=\\sum_{h\\in C}(\\mathbf{1}_{xh=y}-\\mathbf{1}_{xh^{-1}=y})$. The continuous-time evolution is $U(t)=\\exp(tA)$. Write $e_u$ for the coordinate unit column at $u$.\n\nDoes there exist such a group $G$, connection set $C$, and subset $W\\subseteq G$ with $|W|>4$ such that for every ordered pair of distinct vertices $u,v\\in W$, there exists a real time $t>0$ satisfying\n$$\nU(t)e_u=\\pm e_v?\n$$\nThis is multiple state transfer (MST) on a transfer set of size greater than four.",
+      "title": "Jiang–Liu–Wang §7(ii): Multiple state transfer on more than four vertices of an oriented nonabelian Cayley graph"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标陈述一般存在性问题。连接集与逆集不交，采用右乘连接与实列态演化，在每个互异有序顶点对上允许各自的正转移时间和正负号。",
+      "credit": "Ming Jiang、Xiaogang Liu 和 Jing Wang 在 arXiv:2612.14991v1 第 7(ii) 节提出问题。阿贝尔情形的上界归于 Chan、Pantangi、Razafimahatratra 和 Sin。肯定答案及六顶点见证归于固定提交的 TrureTuring 贡献者。",
+      "motivation": "原作者询问在有限非阿贝尔群上的无权有向 Cayley 图中，是否能突破阿贝尔情形下转移集至多四个顶点的上界。",
+      "statement": "设 $G$ 为有限非阿贝尔群，$C\\subseteq G$ 为满足 $C\\cap C^{-1}=\\varnothing$ 的连接集，其中 $C^{-1}=\\{h^{-1}:h\\in C\\}$。有向 Cayley 图 $\\Gamma=\\operatorname{Cay}(G,C)$ 以 $G$ 为顶点集，对每个 $x\\in G$ 和 $h\\in C$ 有一条弧 $x\\to xh$。定义其实斜对称邻接矩阵 $A$ 为\n$$\nA_{x,y}=\\begin{cases}\n1,&x^{-1}y\\in C,\\\\\n-1,&y^{-1}x\\in C,\\\\\n0,&\\text{其他情形}.\n\\end{cases}\n$$\n等价地，$A_{x,y}=\\sum_{h\\in C}(\\mathbf{1}_{xh=y}-\\mathbf{1}_{xh^{-1}=y})$。连续时间演化为 $U(t)=\\exp(tA)$。记 $e_u$ 为顶点 $u$ 对应的坐标单位列向量。\n\n是否存在这样的群 $G$、连接集 $C$ 和子集 $W\\subseteq G$，满足 $|W|>4$，使得对 $W$ 中任意互不相同的有序顶点对 $u,v$，均存在实数时间 $t>0$，满足\n$$\nU(t)e_u=\\pm e_v?\n$$\n这就是在大小超过四的转移集上实现多重态转移（MST）。",
+      "title": "Jiang–Liu–Wang 第 7(ii) 节：非阿贝尔有向 Cayley 图上超过四个顶点的多重态转移"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110420-92E8-JiangLiuWangNonabelianCayleyMSTMoreThanFour",
+  "review_scope": {
+    "boundary_cases": "Inverse disjointness excludes loops and opposite arcs. Empty connections cannot transfer distinct basis columns. Cardinality four fails and diagonal pairs are outside the scope. The article defines U at real time and asks for every distinct pair. A nonzero transfer at t intertwines every left translation, so U(t) is the same sign times a right permutation of the finite vertex group. If that right multiplier has order m, U(2mt) is the identity. For a negative t the positive time (2m−1)(−t) gives the same U(t). Applying invertibility gives the reverse transfer as well.",
+    "correspondence": {
+      "conclusion": "Assert exactly the existence of such a graph and transfer set with positive real time and either real unit phase for every distinct ordered pair.",
+      "correspondence": "The entry tests x times h equals y and x times inverse h equals y are respectively the forward and reversed arc tests. Matrix action on Pi.single u 1 gives the column-state convention.",
+      "definitions": "Right connections, inverse disjointness, signed real row-source adjacency, matrix exponential and basis columns implement the article’s unweighted oriented walk.",
+      "hypotheses": "Choose a finite nonabelian group, a connection subset disjoint from its inverse and a vertex subset of size strictly greater than four. The PST demand entails nonempty connections.",
+      "reviewer": "site-review-pVfaA4FlqqtWmJo9KOkk22LfCvcFKe_X2wyBXo7zQRQ",
+      "scope": "This audit covers §7(ii) only. Section 7(i) on fibre and spectral methods and §7(iii) on weighted oriented graphs remain separate questions. The source question was open in v1.",
+      "source_statement": "The source is arXiv:2612.14991v1 §7(ii) (S7.I1.ix2.p1.1), with the PST and MST definitions in §1 and Cayley matrix convention in §2."
+    },
+    "dependencies": "The proposition uses Mathlib and its two local Cayley matrix definitions. The independent citation proof adds the fixed TrureTuring module after source admission.",
+    "domains": "V is the finite type of vertices and carries the group operations. C and W are finite subsets of V, and times, matrices and state entries are real.",
+    "nonvacuity": "The strict cardinality requirement enforces at least five vertices, hence nonempty off-diagonal pair quantification. The separately credited fixed witness supplies six vertices and all thirty ordered transfers.",
+    "preparer": "site-publication-85102553bef59f7a3e003a046e5c7906d99efe55",
+    "reviewer": "site-review-pVfaA4FlqqtWmJo9KOkk22LfCvcFKe_X2wyBXo7zQRQ",
+    "source_sha256": "fdd69de1750853066c2906293987451aac9e1225c4a093e9842c579a75587afe",
+    "target_digest": "33d49862d1b5900c37884a90b07b4e65f0302c71724eee2e2d55ef1a3514c52b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ming Jiang",
+      "Xiaogang Liu",
+      "Jing Wang"
+    ],
+    "locator": "§7(ii), “Transfer subsets of larger size,” paragraph S7.I1.ix2.p1.1. PST and MST are defined in §1, (1.2)–(1.3), and the skew-adjacency convention is given in §2, (2.1)–(2.2).",
+    "path": "README.md",
+    "prior_credit": "Jiang, Liu and Wang give the abelian PST criteria and pose this existence question in §7(ii). Chan, Pantangi, Razafimahatratra and Sin establish the abelian transfer-set bound (with a bound for normal oriented Cayley graphs on finite solvable groups). TrureTuring contributors prove the full existence assertion in Witness.result, deduced from the explicit connected, inverse-disjoint unweighted witness in Witness.six_vertex_transfer. The latter has 13,824 vertices and 59 connections and realizes all 30 ordered transfers in an orbit of size six with phase +1.",
+    "revision": "85102553bef59f7a3e003a046e5c7906d99efe55",
+    "sha256": "fdd69de1750853066c2906293987451aac9e1225c4a093e9842c579a75587afe"
+  },
+  "source_digest": "fdd69de1750853066c2906293987451aac9e1225c4a093e9842c579a75587afe",
+  "sources": {
+    "README.md": {
+      "sha256": "fdd69de1750853066c2906293987451aac9e1225c4a093e9842c579a75587afe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix NormedSpace\nopen scoped BigOperators Matrix.Norms.Operator\n\n/-- Row-source permutation matrix for the arc x ↦ x * h. -/\ndef jlwRowShift {V : Type} [Group V] [DecidableEq V] (h : V) : Matrix V V ℝ :=\n  fun x y => if x * h = y then 1 else 0\n\n/-- The unweighted skew-adjacency matrix of the right-connection Cayley digraph. -/\nnoncomputable def jlwSkewAdj {V : Type} [Group V] [Fintype V] [DecidableEq V]\n    (C : Finset V) : Matrix V V ℝ :=\n  ∑ h ∈ C, (jlwRowShift h - jlwRowShift h⁻¹)\n\n/-- Jiang–Liu–Wang, §7(ii): MST on more than four vertices. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (V : Type) (_ : Group V) (_ : Fintype V) (_ : DecidableEq V),\n    ∃ (C W : Finset V),\n      (∃ a b : V, a * b ≠ b * a) ∧\n      (∀ h ∈ C, h⁻¹ ∉ C) ∧\n      4 < W.card ∧\n      ∀ u ∈ W, ∀ v ∈ W, u ≠ v →\n        ∃ t : ℝ, 0 < t ∧\n          (exp (t • jlwSkewAdj C) *ᵥ Pi.single u 1 = Pi.single v 1 ∨\n           exp (t • jlwSkewAdj C) *ᵥ Pi.single u 1 = -Pi.single v 1)\n",
+    "state": "preparing",
+    "target_digest": "33d49862d1b5900c37884a90b07b4e65f0302c71724eee2e2d55ef1a3514c52b"
+  },
+  "target_id": "proposition"
+}
